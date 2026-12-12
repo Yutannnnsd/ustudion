@@ -14,7 +14,8 @@ PORT = int(os.environ.get("PORT", "8138"))
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif"}
 ORDER_PREFIX = re.compile(r"^\d{1,3}[\s._-]+(?=\S)")
 GENERIC_IMAGE_NAME = re.compile(
-    r"^(?:\d+|sample\s*\d+|img\s*\d+|dsc\s*\d+|capture\s+one\s+\d+)$",
+    r"^(?:\d+|sample\s*\d+|img\s*\d+|dsc\s*\d+|capture\s+one\s+\d+"
+    r"|名称未設定(?:\s+\d+)*)$",
     re.IGNORECASE,
 )
 VERSION = "uniform-type-v1"
