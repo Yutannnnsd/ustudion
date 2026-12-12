@@ -15,6 +15,11 @@
   --typeface: "Cutive Mono", "Courier New", "Yu Mincho", "Hiragino Mincho ProN",
     monospace;
   --type-tracking: 0.06em;
+  --type-size: clamp(
+    0.72rem,
+    calc(min(100vw, calc(100svh * var(--top-ratio))) * 0.0094),
+    1.04rem
+  );
 }
 
 * {
@@ -32,6 +37,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--typeface);
+  font-size: var(--type-size);
   font-weight: 400;
   letter-spacing: var(--type-tracking);
   -webkit-font-smoothing: antialiased;
@@ -63,14 +69,10 @@ a:focus-visible {
 
 .logo {
   display: block;
-  font-size: clamp(0.96rem, 1.42vw, 1.5rem);
+  font-size: var(--type-size);
   font-weight: 400;
   line-height: 1;
   letter-spacing: var(--type-tracking);
-}
-
-.site-header .logo {
-  font-size: clamp(0.92rem, 1.32vw, 1.52rem);
 }
 
 .top-page {
@@ -124,15 +126,10 @@ a:focus-visible {
   position: relative;
   display: block;
   padding: 0.25rem 0;
-  font-size: clamp(0.76rem, 1.13vw, 1.08rem);
+  font-size: var(--type-size);
   font-weight: 400;
   line-height: 1;
   letter-spacing: var(--type-tracking);
-}
-
-.top-stage .category-nav a {
-  font-size: clamp(0.72rem, 0.92vw, 1.04rem);
-  font-size: clamp(0.72rem, 0.94cqw, 1.04rem);
 }
 
 .category-nav a::after {
@@ -244,8 +241,7 @@ a:focus-visible {
   width: 22%;
   transform: translate(-50%, -50%);
   margin: 0 0 1.15rem;
-  font-size: clamp(1.14rem, 1.62vw, 1.66rem);
-  font-size: clamp(1.14rem, 1.76cqw, 1.66rem);
+  font-size: var(--type-size);
   font-weight: 400;
   line-height: 1;
   letter-spacing: var(--type-tracking);
@@ -260,8 +256,7 @@ a:focus-visible {
   transform: translate(-50%, -50%);
   margin: 0;
   color: var(--ink);
-  font-size: clamp(1.14rem, 1.62vw, 1.66rem);
-  font-size: clamp(1.14rem, 1.76cqw, 1.66rem);
+  font-size: var(--type-size);
   font-weight: 400;
   line-height: 1;
   text-align: center;
@@ -338,7 +333,7 @@ a:focus-visible {
   width: 22%;
   transform: translate(-50%, -50%);
   color: rgba(21, 18, 15, 0.48);
-  font-size: clamp(0.76rem, 1cqw, 0.98rem);
+  font-size: var(--type-size);
   font-weight: 400;
   line-height: 1.15;
   text-align: center;
@@ -351,7 +346,7 @@ a:focus-visible {
   width: 22%;
   margin: 0;
   transform: translate(-50%, -50%);
-  font-size: clamp(1.24rem, 1.8cqw, 1.74rem);
+  font-size: var(--type-size);
   font-weight: 400;
   line-height: 1;
   letter-spacing: var(--type-tracking);
@@ -422,6 +417,10 @@ a:focus-visible {
 }
 
 @media (max-width: 760px) {
+  :root {
+    --type-size: clamp(0.78rem, 3.4vw, 0.94rem);
+  }
+
   .top-page {
     display: block;
     overflow: hidden;
@@ -435,10 +434,6 @@ a:focus-visible {
   .site-header {
     top: 28px;
     right: 26px;
-  }
-
-  .site-header .logo {
-    font-size: clamp(0.9rem, 3.9vw, 1.18rem);
   }
 
   .category-nav {
@@ -457,14 +452,6 @@ a:focus-visible {
     top: auto;
     justify-content: space-between;
     gap: 18px;
-  }
-
-  .category-nav a {
-    font-size: clamp(0.78rem, 3.4vw, 0.94rem);
-  }
-
-  .top-stage .category-nav a {
-    font-size: clamp(0.78rem, 3.4vw, 0.94rem);
   }
 
   .key-visual {
@@ -505,14 +492,12 @@ a:focus-visible {
     width: auto;
     transform: none;
     margin: 0 0 1.15rem;
-    font-size: clamp(1.08rem, 5.8vw, 2rem);
   }
 
   .piece-title {
     position: static;
     width: auto;
     transform: none;
-    font-size: clamp(1.08rem, 5.8vw, 2rem);
     text-align: left;
   }
 
@@ -543,7 +528,6 @@ a:focus-visible {
     left: 26px;
     width: auto;
     transform: none;
-    font-size: clamp(0.74rem, 3.2vw, 1rem);
     text-align: left;
   }
 
@@ -553,7 +537,6 @@ a:focus-visible {
     width: auto;
     max-width: calc(100vw - 52px);
     transform: none;
-    font-size: clamp(1.16rem, 6.5vw, 2.25rem);
     text-align: left;
   }
 
@@ -568,10 +551,6 @@ a:focus-visible {
 }
 
 @media (max-width: 430px) {
-  .logo {
-    font-size: 0.92rem;
-  }
-
   .key-visual {
     top: 21vh;
     width: min(68vw, 250px);
