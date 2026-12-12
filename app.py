@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PORT", "8138"))
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif"}
+ORDER_PREFIX = re.compile(r"^\d{1,3}[\s._-]+(?=\S)")
 GENERIC_IMAGE_NAME = re.compile(
     r"^(?:\d+|sample\s*\d+|img\s*\d+|dsc\s*\d+|capture\s+one\s+\d+)$",
     re.IGNORECASE,
@@ -176,7 +177,7 @@ def image_attributes(relative_path, class_name):
 
 
 def title_from_filename(filename):
-    stem = Path(filename).stem
+    stem = ORDER_PREFIX.sub("", Path(filename).stem.strip())
     spaced = re.sub(r"[-_]+", " ", stem)
     spaced = re.sub(r"\s+", " ", spaced).strip()
     return spaced if spaced else "Untitled"
@@ -196,9 +197,8 @@ def list_image_files(directory):
 def title_from_work_folder(folder_name, first_image_name):
     image_title = title_from_filename(first_image_name)
     folder_title = title_from_filename(folder_name)
-    image_stem = re.sub(r"[-_]+", " ", Path(first_image_name).stem).strip()
 
-    if GENERIC_IMAGE_NAME.fullmatch(image_stem):
+    if GENERIC_IMAGE_NAME.fullmatch(image_title):
         return folder_title
 
     return image_title
