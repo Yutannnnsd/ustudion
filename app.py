@@ -16,7 +16,7 @@ GENERIC_IMAGE_NAME = re.compile(
     r"^(?:\d+|sample\s*\d+|img\s*\d+|dsc\s*\d+|capture\s+one\s+\d+)$",
     re.IGNORECASE,
 )
-VERSION = "preserve-title-case-v1"
+VERSION = "cutive-mono-v1"
 WATCH_EXTENSIONS = IMAGE_EXTENSIONS | {".css", ".html", ".js", ".py"}
 
 CATEGORIES = {
