@@ -315,7 +315,7 @@ def category_from_folder(folder):
 
 
 def render_detail_page(folder, slug):
-    category_path, category = category_from_folder(folder)
+    _, category = category_from_folder(folder)
     if not category:
         return None
 
@@ -326,7 +326,6 @@ def render_detail_page(folder, slug):
 
     category_title = category["title"]
     title = work["title"]
-    category_href = f"../{category_path.lstrip('/')}"
     image_slides = "\n".join(
         f"""
           <figure class="detail-slide">
@@ -348,8 +347,6 @@ def render_detail_page(folder, slug):
 {global_header("../")}
     <main class="detail-page" aria-label="{escape(title)}">
       <section class="detail-stage">
-        <a class="detail-category" href="{category_href}">{escape(category_title)}</a>
-
         <div class="detail-slider" data-slider>
           <div class="detail-track" data-slider-track tabindex="0" aria-label="{escape(title)} images">
 {image_slides}

@@ -326,19 +326,6 @@ a:focus-visible {
   container-type: size;
 }
 
-.detail-category {
-  position: absolute;
-  top: 54.6%;
-  left: 20.4%;
-  width: 22%;
-  transform: translate(-50%, -50%);
-  color: rgba(21, 18, 15, 0.48);
-  font-size: var(--type-size);
-  font-weight: 400;
-  line-height: 1.15;
-  text-align: center;
-}
-
 .detail-title {
   position: absolute;
   top: 48.9%;
@@ -521,14 +508,6 @@ a:focus-visible {
   .detail-stage {
     width: 100vw;
     height: 100svh;
-  }
-
-  .detail-category {
-    top: calc(18vh + 3.8rem);
-    left: 26px;
-    width: auto;
-    transform: none;
-    text-align: left;
   }
 
   .detail-title {
