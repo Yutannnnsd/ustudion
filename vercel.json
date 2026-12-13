@@ -1,4 +1,21 @@
 {
   "buildCommand": "python3 build_static.py",
-  "outputDirectory": "docs"
+  "outputDirectory": "docs",
+  "redirects": [
+    {
+      "source": "/personal/03-kou-kultbult.html",
+      "destination": "/personal/01-kou-kultbult-magazine.html",
+      "permanent": true
+    },
+    {
+      "source": "/personal/02-leon.html",
+      "destination": "/personal/03-leon.html",
+      "permanent": true
+    },
+    {
+      "source": "/work/01-jieda26ss-bts.html",
+      "destination": "/work/01-jieda27ss-bts.html",
+      "permanent": true
+    }
+  ]
 }
