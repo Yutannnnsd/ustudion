@@ -18,7 +18,7 @@ GENERIC_IMAGE_NAME = re.compile(
     r"|名称未設定(?:\s+\d+)*)$",
     re.IGNORECASE,
 )
-VERSION = "mobile-gallery-v1"
+VERSION = "mobile-lists-v1"
 WATCH_EXTENSIONS = IMAGE_EXTENSIONS | {".css", ".html", ".js", ".py"}
 
 CATEGORIES = {
@@ -297,7 +297,7 @@ def render_category_page(path):
     <meta name="description" content="{escape(category['description'])}" />
     <link rel="stylesheet" href="assets/styles.css?v={VERSION}" />
   </head>
-  <body>
+  <body class="works-view">
 {global_header("./")}
     <main class="works-page" aria-label="{escape(title)}">
 {entries}
