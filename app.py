@@ -18,7 +18,7 @@ GENERIC_IMAGE_NAME = re.compile(
     r"|名称未設定(?:\s+\d+)*)$",
     re.IGNORECASE,
 )
-VERSION = "mobile-scrollbar-v1"
+VERSION = "mobile-scrollbar-v2"
 WATCH_EXTENSIONS = IMAGE_EXTENSIONS | {".css", ".html", ".js", ".py"}
 
 CATEGORIES = {

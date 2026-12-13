@@ -626,14 +626,14 @@ a:focus-visible {
   }
 
   .detail-scrollbar::-webkit-slider-runnable-track {
-    height: 3px;
+    height: 1px;
     border-radius: 2px;
-    background: rgba(21, 18, 15, 0.16);
+    background: transparent;
   }
 
   .detail-scrollbar::-webkit-slider-thumb {
     width: var(--scrollbar-thumb-size, 32px);
-    height: 3px;
+    height: 1px;
     margin-top: 0;
     border: 0;
     border-radius: 2px;
@@ -644,14 +644,14 @@ a:focus-visible {
 
   .detail-scrollbar::-moz-range-track,
   .detail-scrollbar::-moz-range-progress {
-    height: 3px;
+    height: 1px;
     border-radius: 2px;
-    background: rgba(21, 18, 15, 0.16);
+    background: transparent;
   }
 
   .detail-scrollbar::-moz-range-thumb {
     width: var(--scrollbar-thumb-size, 32px);
-    height: 3px;
+    height: 1px;
     border: 0;
     border-radius: 2px;
     background: var(--ink);
