@@ -18,7 +18,7 @@ GENERIC_IMAGE_NAME = re.compile(
     r"|名称未設定(?:\s+\d+)*)$",
     re.IGNORECASE,
 )
-VERSION = "uniform-type-v1"
+VERSION = "mobile-gallery-v1"
 WATCH_EXTENSIONS = IMAGE_EXTENSIONS | {".css", ".html", ".js", ".py"}
 
 CATEGORIES = {
@@ -344,17 +344,18 @@ def render_detail_page(folder, slug):
     <meta name="description" content="{escape(title)} by Studio U Yuta." />
     <link rel="stylesheet" href="../assets/styles.css?v={VERSION}" />
   </head>
-  <body>
+  <body class="detail-view">
 {global_header("../")}
     <main class="detail-page" aria-label="{escape(title)}">
       <section class="detail-stage">
+        <h1 class="detail-title">{escape(title)}</h1>
+
         <div class="detail-slider" data-slider>
-          <div class="detail-track" data-slider-track tabindex="0" aria-label="{escape(title)} images">
+          <div class="detail-track" data-slider-track tabindex="0" role="region" aria-label="{escape(title)} images">
 {image_slides}
           </div>
         </div>
 
-        <h1 class="detail-title">{escape(title)}</h1>
       </section>
     </main>
     <script src="../assets/main.js?v={VERSION}"></script>
