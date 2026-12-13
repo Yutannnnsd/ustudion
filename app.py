@@ -18,7 +18,7 @@ GENERIC_IMAGE_NAME = re.compile(
     r"|名称未設定(?:\s+\d+)*)$",
     re.IGNORECASE,
 )
-VERSION = "mobile-lists-v1"
+VERSION = "mobile-scrollbar-v1"
 WATCH_EXTENSIONS = IMAGE_EXTENSIONS | {".css", ".html", ".js", ".py"}
 
 CATEGORIES = {
@@ -327,6 +327,15 @@ def render_detail_page(folder, slug):
 
     category_title = category["title"]
     title = work["title"]
+    gallery_id = f"{folder}-{slug}-gallery"
+    photo_count = len(work["images"])
+    scrollbar = (
+        f'        <input class="detail-scrollbar" data-slider-scrollbar type="range"'
+        f' min="1" max="{photo_count}" step="1" value="1"'
+        f' aria-label="写真の切り替え" aria-controls="{gallery_id}"'
+        f' aria-valuetext="{photo_count}枚中1枚目" hidden />'
+        if photo_count > 1 else ""
+    )
     image_slides = "\n".join(
         f"""
           <figure class="detail-slide">
@@ -351,9 +360,10 @@ def render_detail_page(folder, slug):
         <h1 class="detail-title">{escape(title)}</h1>
 
         <div class="detail-slider" data-slider>
-          <div class="detail-track" data-slider-track tabindex="0" role="region" aria-label="{escape(title)} images">
+          <div class="detail-track" id="{gallery_id}" data-slider-track tabindex="0" role="region" aria-label="{escape(title)} images">
 {image_slides}
           </div>
+{scrollbar}
         </div>
 
       </section>

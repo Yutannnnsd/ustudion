@@ -71,12 +71,78 @@ observeSoftReveal(Array.from(document.querySelectorAll(".work-entry")), {
   threshold: 0.35,
 });
 
+const initGalleryScrollbar = (track) => {
+  const slider = track.closest("[data-slider]");
+  const scrollbar = slider?.querySelector("[data-slider-scrollbar]");
+  const slides = Array.from(track.querySelectorAll(".detail-slide"));
+  if (!scrollbar || slides.length < 2) return;
+
+  let updatePending = false;
+
+  const update = () => {
+    const horizontal = getComputedStyle(track).scrollSnapType.startsWith("x");
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    scrollbar.disabled = !horizontal || maxScroll <= 1;
+    if (scrollbar.disabled) return;
+
+    const origin = slides[0].offsetLeft;
+    let current = 0;
+    let distance = Infinity;
+    slides.forEach((slide, index) => {
+      const offset = Math.abs(track.scrollLeft - (slide.offsetLeft - origin));
+      if (offset < distance) {
+        current = index;
+        distance = offset;
+      }
+    });
+
+    scrollbar.value = String(current + 1);
+    scrollbar.setAttribute("aria-valuetext", `${slides.length}枚中${current + 1}枚目`);
+    const thumbSize = Math.max(
+      28,
+      scrollbar.clientWidth * (track.clientWidth / track.scrollWidth),
+    );
+    scrollbar.style.setProperty("--scrollbar-thumb-size", `${thumbSize}px`);
+  };
+
+  const queueUpdate = () => {
+    if (updatePending) return;
+    updatePending = true;
+    window.requestAnimationFrame(() => {
+      updatePending = false;
+      update();
+    });
+  };
+
+  scrollbar.addEventListener("input", () => {
+    if (scrollbar.disabled) return;
+    const index = Math.max(0, Math.min(slides.length - 1, Number(scrollbar.value) - 1));
+    const left = slides[index].offsetLeft - slides[0].offsetLeft;
+    track.classList.add("is-seeking");
+    track.scrollTo({ left, behavior: "auto" });
+    update();
+    window.requestAnimationFrame(() => track.classList.remove("is-seeking"));
+  });
+
+  scrollbar.hidden = false;
+  slider.classList.add("has-scrollbar");
+  track.addEventListener("scroll", queueUpdate, { passive: true });
+  window.addEventListener("resize", queueUpdate, { passive: true });
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(queueUpdate);
+    observer.observe(track);
+    observer.observe(scrollbar);
+  }
+  update();
+};
+
 document.querySelectorAll("[data-slider-track]").forEach((track) => {
   observeSoftReveal(Array.from(track.querySelectorAll(".detail-slide")), {
     root: track,
     rootMargin: "-10% 0px -10% 0px",
     threshold: 0.42,
   });
+  initGalleryScrollbar(track);
 });
 
 if (window.location.protocol.startsWith("http")) {
