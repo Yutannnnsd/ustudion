@@ -604,6 +604,7 @@ a:focus-visible {
 
   .detail-track.is-seeking {
     scroll-behavior: auto;
+    scroll-snap-type: none;
   }
 
   .detail-scrollbar:not([hidden]) {

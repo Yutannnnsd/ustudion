@@ -78,13 +78,10 @@ const initGalleryScrollbar = (track) => {
   if (!scrollbar || slides.length < 2) return;
 
   let updatePending = false;
+  let isSeeking = false;
+  let restoreTimer;
 
-  const update = () => {
-    const horizontal = getComputedStyle(track).scrollSnapType.startsWith("x");
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    scrollbar.disabled = !horizontal || maxScroll <= 1;
-    if (scrollbar.disabled) return;
-
+  const closestSlide = () => {
     const origin = slides[0].offsetLeft;
     let current = 0;
     let distance = Infinity;
@@ -96,7 +93,18 @@ const initGalleryScrollbar = (track) => {
       }
     });
 
-    scrollbar.value = String(current + 1);
+    return current;
+  };
+
+  const update = () => {
+    const horizontal = getComputedStyle(track).display === "flex";
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    scrollbar.disabled = !horizontal || maxScroll <= 1;
+    if (scrollbar.disabled) return;
+
+    const current = closestSlide();
+    const progress = Math.max(0, Math.min(1, track.scrollLeft / maxScroll));
+    scrollbar.value = String(progress * Number(scrollbar.max));
     scrollbar.setAttribute("aria-valuetext", `${slides.length}枚中${current + 1}枚目`);
     const thumbSize = Math.max(
       28,
@@ -114,19 +122,68 @@ const initGalleryScrollbar = (track) => {
     });
   };
 
-  scrollbar.addEventListener("input", () => {
+  const restoreSnapping = () => {
+    window.clearTimeout(restoreTimer);
+    if (isSeeking) return;
+    track.classList.remove("is-seeking");
+    queueUpdate();
+  };
+
+  const scheduleRestore = () => {
+    window.clearTimeout(restoreTimer);
+    restoreTimer = window.setTimeout(restoreSnapping, 160);
+  };
+
+  const seek = () => {
     if (scrollbar.disabled) return;
-    const index = Math.max(0, Math.min(slides.length - 1, Number(scrollbar.value) - 1));
-    const left = slides[index].offsetLeft - slides[0].offsetLeft;
+    isSeeking = true;
+    window.clearTimeout(restoreTimer);
     track.classList.add("is-seeking");
+    const progress = Math.max(0, Math.min(1, Number(scrollbar.value) / Number(scrollbar.max)));
+    const left = progress * (track.scrollWidth - track.clientWidth);
     track.scrollTo({ left, behavior: "auto" });
     update();
-    window.requestAnimationFrame(() => track.classList.remove("is-seeking"));
+  };
+
+  const scrollToSlide = (index) => {
+    isSeeking = false;
+    window.clearTimeout(restoreTimer);
+    track.classList.add("is-seeking");
+    const left = slides[index].offsetLeft - slides[0].offsetLeft;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
+    // Keep snapping off until the release animation has stopped.
+    scheduleRestore();
+  };
+
+  const finishSeeking = () => {
+    if (isSeeking) scrollToSlide(closestSlide());
+  };
+
+  scrollbar.addEventListener("input", seek);
+  scrollbar.addEventListener("change", finishSeeking);
+  scrollbar.addEventListener("blur", finishSeeking);
+  window.addEventListener("pointerup", finishSeeking);
+  window.addEventListener("pointercancel", finishSeeking);
+  scrollbar.addEventListener("keydown", (event) => {
+    if (scrollbar.disabled) return;
+    const direction = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    let index;
+    if (event.key === "Home") index = 0;
+    else if (event.key === "End") index = slides.length - 1;
+    else if (direction) index = Math.max(0, Math.min(slides.length - 1, closestSlide() + direction));
+    else return;
+    event.preventDefault();
+    scrollToSlide(index);
   });
 
   scrollbar.hidden = false;
   slider.classList.add("has-scrollbar");
-  track.addEventListener("scroll", queueUpdate, { passive: true });
+  track.addEventListener("scroll", () => {
+    queueUpdate();
+    if (!isSeeking && track.classList.contains("is-seeking")) scheduleRestore();
+  }, { passive: true });
+  track.addEventListener("pointerdown", restoreSnapping, { passive: true });
   window.addEventListener("resize", queueUpdate, { passive: true });
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(queueUpdate);

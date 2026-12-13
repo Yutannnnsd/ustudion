@@ -18,12 +18,17 @@ GENERIC_IMAGE_NAME = re.compile(
     r"|名称未設定(?:\s+\d+)*)$",
     re.IGNORECASE,
 )
-VERSION = "mobile-scrollbar-v2"
+VERSION = "mobile-scrollbar-v3"
 WATCH_EXTENSIONS = IMAGE_EXTENSIONS | {".css", ".html", ".js", ".py"}
 
 CATEGORIES = {
+    "/work.html": {
+        "title": "Work",
+        "description": "Selected works by Studio U Yuta.",
+        "folder": "work",
+    },
     "/still.html": {
-        "title": "Still life",
+        "title": "Still Life",
         "description": "Still life photographs by Studio U Yuta.",
         "folder": "still",
     },
@@ -31,11 +36,6 @@ CATEGORIES = {
         "title": "Personal",
         "description": "Personal works by Studio U Yuta.",
         "folder": "personal",
-    },
-    "/work.html": {
-        "title": "Work",
-        "description": "Selected works by Studio U Yuta.",
-        "folder": "work",
     },
 }
 
@@ -331,7 +331,7 @@ def render_detail_page(folder, slug):
     photo_count = len(work["images"])
     scrollbar = (
         f'        <input class="detail-scrollbar" data-slider-scrollbar type="range"'
-        f' min="1" max="{photo_count}" step="1" value="1"'
+        f' min="0" max="1000" step="any" value="0"'
         f' aria-label="写真の切り替え" aria-controls="{gallery_id}"'
         f' aria-valuetext="{photo_count}枚中1枚目" hidden />'
         if photo_count > 1 else ""
