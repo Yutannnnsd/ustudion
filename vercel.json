@@ -9,7 +9,17 @@
     },
     {
       "source": "/personal/02-leon.html",
-      "destination": "/personal/03-leon.html",
+      "destination": "/personal/04-leon.html",
+      "permanent": true
+    },
+    {
+      "source": "/personal/03-leon.html",
+      "destination": "/personal/04-leon.html",
+      "permanent": true
+    },
+    {
+      "source": "/personal/02-taishi-kinu-hanaka.html",
+      "destination": "/personal/03-taishi-kinu-hanaka.html",
       "permanent": true
     },
     {
